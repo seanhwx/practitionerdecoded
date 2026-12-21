@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practitioner Decoded</title>
+<meta name="claude:search" content="Practitioner Decoded is an interactive playbook site by Point3 for facilitators, leadership and OD, talent management and change practitioners. Visitors open an animated decoder box, pick a practice and flip pastel challenge cards to see a tool, a starter move and a pro move. It works like a field guide or card deck, with sharing for each card.">
+<meta name="description" content="40 challenge cards for facilitators, L&amp;OD, talent and change practitioners. Pick your practice, flip a card, try the move. By Point3.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FCFAFF;--ink:#1D1A33;--soft:#5C5875;--line:#E8E2F4;--card:#fff;
+--ic:#FFE07A;--ic2:#7A5B00;--flm:#9FE7C4;--flm2:#0E6646;--mm:#A9D5FF;--mm2:#1B5690;--cs:#CDBDFF;--cs2:#4A32A3;--coral:#FF8E7F;--peach:#FFD3B8;--pink:#FFC2DF;
+--disp:"Sora",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Manrope",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);line-height:1.08;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+svg.lucide{width:1em;height:1em;stroke-width:2}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<style>
+nav.top{position:sticky;top:0;z-index:40;margin-bottom:-72px;transition:background .3s,box-shadow .3s}
+nav.top.scrolled{background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 10px 30px -24px #1D1A3355}
+nav.top .wrap{display:flex;align-items:center;gap:12px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--disp);font-weight:700;font-size:18px}
+.mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:conic-gradient(from 200deg,var(--ic),var(--flm),var(--mm),var(--cs),var(--ic));font-family:var(--mono);font-size:13px;font-weight:700}
+.by{font:500 12px/1 "Manrope";color:var(--soft);padding:5px 9px;border-radius:99px;text-decoration:none;white-space:nowrap;background:#ffffff80}
+.by:hover{color:var(--ink);background:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:99px;padding:11px 18px;font-weight:700;font-size:15px;min-height:44px;text-decoration:none;background:var(--ink);color:#fff;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn.light{background:#fff;color:var(--ink)}
+.btn.sm{padding:8px 14px;min-height:40px;font-size:14px}
+.menu{position:relative;margin-left:auto}
+.menub{background:#ffffffa8;color:var(--ink);backdrop-filter:blur(8px)}
+.menub:hover{background:#fff}
+.menub .chev{transition:transform .3s}
+.menu.open .menub .chev{transform:rotate(180deg)}
+.dd{position:absolute;right:0;top:calc(100% + 10px);width:min(340px,calc(100vw - 32px));background:#fff;border-radius:22px;padding:8px;box-shadow:0 30px 60px -20px #1D1A3366;opacity:0;transform:translateY(-8px) scale(.97);transform-origin:top right;pointer-events:none;transition:.25s}
+.menu.open .dd{opacity:1;transform:none;pointer-events:auto}
+.dd a{display:flex;gap:12px;align-items:center;padding:10px;border-radius:16px;text-decoration:none}
+.dd a:hover,.dd a.on{background:#F5F2FF}
+.dd .di{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:19px;flex:none}
+.dd b{display:block;font-family:var(--disp);font-size:15px}
+.dd span span{font-size:13px;color:var(--soft);line-height:1.35;display:block}
+.dd hr{border:0;border-top:1px solid var(--line);margin:6px 8px}
+@media(max-width:600px){.by{display:none}.top .lbl{display:none}.brand{font-size:16px;white-space:nowrap}}
+</style>
+<nav class="top" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Practitioner Decoded home"><span class="mark">&lt;/&gt;</span>Practitioner Decoded</a>
+    <a class="by" href="https://www.point3company.com" target="_blank" rel="noopener">by Point3</a>
+    <div class="menu" id="menu">
+      <button class="btn sm menub" id="menuBtn" aria-expanded="false" aria-controls="dd"><i data-lucide="layout-grid"></i><span class="lbl">Practices</span><i class="chev" data-lucide="chevron-down"></i></button>
+      <div class="dd" id="dd" role="menu"></div>
+    </div>
+    <button class="btn sm" id="shareTop" aria-label="Share"><i data-lucide="share-2"></i><span class="lbl">Share</span></button>
+  </div>
+</nav>
+
+<!-- ============ HOME ============ -->
+<style>
+.hero{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:128px 0 40px}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.75;pointer-events:none;animation:float 14s ease-in-out infinite alternate}
+@keyframes float{to{transform:translate(40px,-30px) scale(1.12)}}
+.glyphs{position:absolute;inset:0;pointer-events:none;font-family:var(--mono);color:#1D1A3322;font-size:14px}
+.glyphs span{position:absolute;animation:drift linear infinite}
+@keyframes drift{from{transform:translateY(20px);opacity:0}20%{opacity:1}to{transform:translateY(-120px);opacity:0}}
+.hero .intro{position:relative;text-align:center;max-width:720px;padding:0 20px}
+.hero h1{font-size:clamp(36px,6vw,64px);font-weight:800}
+.hero p.lede{font-size:clamp(16px,2vw,19px);color:var(--soft);margin:14px auto 0;max-width:560px}
+.stage{position:relative;width:min(1100px,100%);height:540px;margin-top:8px}
+.box{position:absolute;left:50%;top:50%;width:min(640px,92%);height:400px;transform:translate(-50%,-50%);border:0;border-radius:28px;padding:3px;background:conic-gradient(from var(--a,0deg),var(--ic),var(--flm),var(--mm),var(--cs),var(--pink),var(--ic));animation:spin 6s linear infinite;transition:transform .7s cubic-bezier(.2,.9,.2,1.15),width .7s,height .7s,top .7s;z-index:5;box-shadow:0 30px 60px -20px #4A32A355}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.box .in{height:100%;border-radius:25px;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;overflow:hidden;position:relative}
+.box .in::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff08 0 1px,transparent 1px 4px);pointer-events:none}
+.box .code{font-family:var(--mono);font-weight:700;font-size:clamp(34px,5vw,56px);line-height:1.1;text-align:center;letter-spacing:.02em}
+.box .code b{display:block;color:var(--flm)}
+.box .hint{font-size:15px;margin-top:8px;color:#ffffffaa;display:flex;align-items:center;gap:6px}
+.box .hint i{animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.box .lock{position:absolute;top:22px;right:24px;font-size:26px;color:var(--ic);transition:transform .4s}
+.stage.open .box{top:46px;width:300px;height:76px;animation-duration:3s}
+.stage.open .box .code{font-size:20px}.stage.open .box .code b{display:inline}
+.stage.open .box .hint{display:none}
+.stage.open .box .lock{display:none}
+.lv{position:absolute;top:150px;width:calc(25% - 18px);height:330px;border-radius:24px;text-decoration:none;color:var(--ink);padding:22px;display:flex;flex-direction:column;opacity:0;pointer-events:none;
+  transform-style:preserve-3d;transition:opacity .5s,left .8s cubic-bezier(.2,.9,.2,1.1),top .8s cubic-bezier(.2,.9,.2,1.1),transform .2s;left:calc(50% - 12.5% + 9px);top:180px;box-shadow:0 20px 40px -18px #1D1A3340}
+.lv .ico{width:52px;height:52px;border-radius:16px;background:#ffffffb0;display:grid;place-items:center;font-size:24px;transform:translateZ(40px)}
+.lv .tag{font-family:var(--mono);font-size:13px;font-weight:700;opacity:.75;margin-top:18px;transform:translateZ(30px)}
+.lv h3{font-size:24px;margin-top:22px;transform:translateZ(50px)}
+.lv p{font-size:14.5px;margin:10px 0 0;color:#1D1A33cc;transform:translateZ(25px)}
+.lv .go{margin-top:auto;display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;transform:translateZ(35px)}
+.lv .glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),#ffffff90,transparent 55%);opacity:0;transition:opacity .3s}
+.lv:hover .glare{opacity:1}
+.stage.open .lv{opacity:1;pointer-events:auto}
+.stage.open .lv:nth-of-type(1){left:0;transition-delay:0s,.05s,.05s,0s}
+.stage.open .lv:nth-of-type(2){left:calc(25% + 6px);transition-delay:0s,.12s,.12s,0s}
+.stage.open .lv:nth-of-type(3){left:calc(50% + 12px);transition-delay:0s,.19s,.19s,0s}
+.stage.open .lv:nth-of-type(4){left:calc(75% + 18px);transition-delay:0s,.26s,.26s,0s}
+@media(max-width:860px){
+ .stage{height:auto;min-height:360px;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 16px}
+ .box{position:relative;left:auto;top:auto;transform:none;width:100%;height:320px}
+ .stage.open .box{height:76px}
+ .stage.open .box{top:auto}
+ .lv,.stage.open .lv{position:relative;left:auto!important;top:auto;width:100%;height:auto;min-height:0;display:none}
+ .stage.open .lv{display:flex}
+ .lv .go{margin-top:14px}
+}
+.mobile-tip{display:none}
+</style>
+<main id="home">
+<section class="hero">
+  <div class="blob" style="width:420px;height:420px;background:var(--cs);left:-120px;top:40px"></div>
+  <div class="blob" style="width:380px;height:380px;background:var(--flm);right:-100px;top:120px;animation-delay:-5s"></div>
+  <div class="blob" style="width:340px;height:340px;background:var(--ic);left:30%;bottom:-160px;animation-delay:-9s"></div>
+  <div class="blob" style="width:260px;height:260px;background:var(--pink);right:22%;top:-80px;animation-delay:-3s"></div>
+  <div class="glyphs" id="glyphs" aria-hidden="true"></div>
+  <div class="intro">
+    <h1>Every role has its own practice code.</h1>
+    <p class="lede">Find the challenge you face in your practice. Flip the card for a tool, a starter move and a pro move you can try this week.</p>
+  </div>
+<style>
+.band h2{font-size:clamp(28px,4vw,42px);max-width:720px}
+.band .sub{color:var(--soft);max-width:640px;margin:12px 0 0;font-size:17px}
+.band{padding:72px 0}
+.stagehead{position:relative;margin-top:64px;text-align:center}
+.stagehead h2{font-size:clamp(22px,3vw,28px)}
+.howto{position:relative;width:100%;margin-top:44px}
+.howto h2{font-size:clamp(22px,3vw,28px);text-align:center}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.step{background:#ffffffc0;backdrop-filter:blur(10px);border:1px solid #ffffff;border-radius:22px;padding:24px;position:relative}
+.step .si{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:22px}
+.step h3{font-size:20px;margin-top:16px}.step p{margin:8px 0 0;color:var(--soft);font-size:15px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+</style>
+  <div class="howto wrap">
+    <h2>Decode it in three moves</h2>
+    <div class="steps">
+      <div class="step"><div class="si" style="background:var(--ic)"><i data-lucide="layers"></i></div><h3>Pick your practice</h3><p>Facilitation, leadership and OD, talent management or change. Each practice faces a different kind of decision.</p></div>
+      <div class="step"><div class="si" style="background:var(--flm)"><i data-lucide="scan-search"></i></div><h3>Spot the challenge</h3><p>Browse or search the cards. Each one names a situation experienced practitioners run into again and again.</p></div>
+      <div class="step"><div class="si" style="background:var(--cs)"><i data-lucide="rotate-3d"></i></div><h3>Flip and try</h3><p>The back of each card gives you the tool, a starter move for this week and a pro move for when it keeps coming back.</p></div>
+    </div>
+  </div>
+  <div class="stagehead" id="choose"><h2>Now pick your practice</h2></div>
+  <div class="stage" id="stage">
+    <button class="box" id="box" aria-expanded="false" aria-controls="stage" aria-label="Open Practitioner Decoded and choose your practice">
+      <span class="in"><i class="lock" data-lucide="lock-keyhole"></i>
+        <span class="code" id="code">PRACTITIONER<b>DECODED</b></span>
+        <span class="hint"><i data-lucide="mouse-pointer-2"></i><span id="hintText">Hover to decode</span></span>
+      </span>
+    </button>
+    <div id="levelCards" style="display:contents"></div>
+  </div>
+</section>
+
+<!-- decision check -->
+<style>
+.check{background:var(--ink);color:#fff;border-radius:32px;padding:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px;align-items:center}
+.check h2{color:#fff}.check .sub{color:#ffffffb8}
+.lenses{display:flex;flex-wrap:wrap;gap:10px}
+.lens{border:0;border-radius:99px;padding:10px 18px;min-height:44px;font-weight:700;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.lens[aria-pressed=true]{transform:translateY(-3px);box-shadow:0 0 0 3px #fff}
+.lensq{margin-top:20px;background:#ffffff12;border-radius:20px;padding:22px;min-height:120px}
+.lensq b{font-family:var(--disp);font-size:20px;display:block}
+.lensq p{margin:8px 0 0;color:#ffffffd0;font-size:16.5px}
+@media(max-width:860px){.check{grid-template-columns:1fr;padding:28px}}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="check">
+      <div>
+        <h2>Before a big call, run the decision check</h2>
+        <p class="sub">Five thinking capabilities, one sentence each. For a high-stakes decision, use all five and note who decides, by when, and what would trigger a review.</p>
+        <p class="sub" style="margin-top:20px">Curious which of the five you lean on, and which you skip?</p>
+        <a class="btn light" style="margin-top:14px" href="https://assess.point3company.com" target="_blank" rel="noopener"><i data-lucide="gauge"></i>Take the Decision Intelligence Assessment</a>
+      </div>
+      <div>
+        <div class="lenses" id="lenses" role="group" aria-label="Five thinking capabilities"></div>
+        <div class="lensq" id="lensq" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ LEVEL PAGE ============ -->
+<style>
+#level{display:none}
+.lhero{padding:112px 0 44px;position:relative;overflow:hidden}
+.lhero .wrap{position:relative;max-width:1240px}
+.lhero .wrap>div{max-width:760px}
+.crumb{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;text-decoration:none;margin-bottom:18px;padding:8px 12px 8px 8px;border-radius:99px;background:#ffffff90}
+.lhero h1{font-size:clamp(34px,5.4vw,56px)}
+.lhero .tl{font-size:clamp(17px,2vw,20px);margin:12px 0 0;font-weight:600}
+.lhero .what{margin:12px 0 0;color:#1D1A33cc;max-width:640px}
+.lhero .bigico{position:absolute;right:-40px;top:-30px;font-size:280px;opacity:.12;pointer-events:none}
+@media(max-width:820px){.lhero .wrap{grid-template-columns:1fr}}
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:30px 0 20px}
+.search{flex:1 1 260px;display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:0 16px;min-height:48px}
+.search:focus-within{border-color:var(--ink)}
+.search input{border:0;outline:0;background:transparent;font:16px "Manrope";flex:1;min-height:44px;color:var(--ink)}
+.count{font-size:14px;color:var(--soft);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;padding-bottom:40px}
+.cc{position:relative;overflow:hidden;isolation:isolate;text-align:left;border:0;border-radius:24px;padding:22px;min-height:250px;display:flex;flex-direction:column;
+  background:linear-gradient(155deg,color-mix(in srgb,var(--lc) 85%,#fff) 0%,color-mix(in srgb,var(--lc) 38%,#fff) 52%,#fff 100%);
+  box-shadow:0 1px 0 #ffffff inset,0 18px 34px -24px #1D1A3380;transform-style:preserve-3d;transition:transform .2s,box-shadow .3s;outline-offset:4px;
+  animation:rise .6s cubic-bezier(.2,.9,.2,1.1) backwards;animation-delay:calc(var(--k)*45ms)}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.cc::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#1D1A3330 1.2px,transparent 1.5px);background-size:14px 14px;-webkit-mask-image:linear-gradient(210deg,#000 0%,transparent 55%);mask-image:linear-gradient(210deg,#000 0%,transparent 55%)}
+.cc::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.1 0 0 0 0 0.2 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.cc:hover{box-shadow:0 1px 0 #fff inset,0 30px 44px -22px #1D1A3390}
+.cc .orb{position:absolute;z-index:-1;width:150px;height:150px;border-radius:50%;right:-40px;top:-50px;background:radial-gradient(circle,#ffffffd0,transparent 65%);transition:transform .8s cubic-bezier(.2,.9,.2,1)}
+.cc:hover .orb{transform:translate(-90px,70px) scale(1.4)}
+.cc .wm{position:absolute;z-index:-1;right:-26px;bottom:-30px;font-size:150px;opacity:.16;color:var(--ld);transform:rotate(-14deg);transition:transform .7s cubic-bezier(.2,.9,.2,1.2),opacity .4s}
+.cc .wm svg{stroke-width:1.4}
+.cc:hover .wm{transform:rotate(4deg) scale(1.12);opacity:.2}
+.cc .sheen{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 35%,#ffffff99 50%,transparent 65%);transform:translateX(-120%)}
+.cc:hover .sheen{transition:transform .9s ease;transform:translateX(120%)}
+.cc .top{display:flex;align-items:center;gap:10px}
+.cc .ci{width:48px;height:48px;border-radius:15px;background:#fff;display:grid;place-items:center;font-size:21px;box-shadow:0 8px 18px -10px #1D1A3370;transform:translateZ(30px);transition:transform .4s}
+.cc:hover .ci{transform:translateZ(30px) rotate(-8deg) scale(1.06)}
+.cc .n{margin-left:auto;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--ld);background:#ffffffa8;border-radius:99px;padding:5px 11px}
+.cc .n small{font-size:12px;opacity:.6}
+.cc h3{font-size:19.5px;margin-top:22px;transform:translateZ(24px)}
+.cc p{font-size:14.5px;color:#1D1A33b8;margin:8px 0 0;font-style:italic}
+.cc .flipme{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;background:var(--ink);color:#fff;border-radius:99px;padding:7px 13px 7px 10px;transform:translateZ(20px)}
+.cc p{margin-bottom:18px}
+.cc .flipme svg{transition:transform .6s}
+.cc:hover .flipme svg{transform:rotate(360deg)}
+.cc .fl2{display:none}.cc.seen .fl1{display:none}.cc.seen .fl2{display:inline-flex;align-items:center;gap:7px}
+.cc .fl1{display:inline-flex;align-items:center;gap:7px}
+.cc.seen .flipme{background:#fff;color:var(--ink);box-shadow:0 0 0 1.5px var(--ld) inset}
+.cc.seen .flipme .ok{color:var(--ld)}
+.empty{grid-column:1/-1;text-align:center;color:var(--soft);padding:40px 0}
+.great{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:32px;margin:10px 0 0}
+.great h2{font-size:28px}.great p{margin:0;font-size:17px;color:#1D1A33dd}
+@media(max-width:760px){.great{grid-template-columns:1fr;padding:24px}}
+</style>
+<main id="level">
+  <section class="lhero" id="lhero"></section>
+  <section class="wrap">
+    <div class="tools">
+      <label class="search"><i data-lucide="search"></i><input id="q" type="search" placeholder="Search challenges, tools or moves" aria-label="Search challenges"></label>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div id="greatBox"></div>
+  </section>
+</main>
+
+<!-- ============ CTA ============ -->
+<style>
+.cta{padding:72px 0}
+.ctabox{position:relative;overflow:hidden;border-radius:32px;padding:48px;background:linear-gradient(120deg,var(--peach),var(--pink) 45%,var(--cs));display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.ctabox h2{font-size:clamp(28px,4vw,44px)}
+.ctabox p{font-size:17px;margin:14px 0 0;max-width:560px}
+.ladder{display:grid;gap:10px}
+.rung{display:flex;gap:14px;align-items:center;background:#ffffffb8;border-radius:18px;padding:14px 16px}
+.rung i{font-size:22px;flex:none}
+.rung b{display:block;font-family:var(--disp)}
+.rung span{font-size:14px;color:#1D1A33cc}
+.rung.hi{background:var(--ink);color:#fff}.rung.hi span{color:#ffffffc0}
+.rung.build{align-items:flex-start;padding:20px}.rung.build>i{margin-top:2px}.rung.build>div{flex:1}
+.build .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.build .btn{font-size:14px;padding:9px 15px}
+@media(max-width:820px){.ctabox{grid-template-columns:1fr;padding:28px}}
+</style>
+<section class="cta" id="deep-dive">
+  <div class="wrap">
+    <div class="ctabox">
+      <div>
+        <h2>Knowing the move is step one. Building the practice is the work.</h2>
+        <p>These cards help you know what to try. Building that capability across your function, or embedding it with the leaders and teams you support, takes a more structured deep dive: shared methods, practice on live engagements, and evidence that the change is sticking.</p>
+      </div>
+      <div class="ladder">
+        <div class="rung"><i data-lucide="eye"></i><div><b>Know</b><span>Flip a card. Spot the pattern and the move.</span></div></div>
+        <div class="rung"><i data-lucide="flask-conical"></i><div><b>Try</b><span>Test one move on real work this week.</span></div></div>
+        <div class="rung hi build"><i data-lucide="sparkles"></i><div><b>Build</b><span>A structured deep dive with Point3 for your function or the leaders you support.</span>
+          <div class="acts">
+            <a class="btn light" href="https://www.point3company.com/#contact" target="_blank" rel="noopener"><i data-lucide="arrow-up-right"></i>Take it to the next level</a>
+            <button class="btn ghost" id="shareCta"><i data-lucide="send"></i>Send to your team</button>
+          </div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CROSSLINK ============ -->
+<style>
+.twin{padding:0 0 64px}
+.twinbox{position:relative;overflow:hidden;display:flex;align-items:center;gap:22px;flex-wrap:wrap;border-radius:28px;padding:26px 30px;background:var(--ink);color:#fff;text-decoration:none;isolation:isolate}
+.twinbox::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#ffffff26 1.2px,transparent 1.5px);background-size:16px 16px;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000);mask-image:linear-gradient(90deg,transparent 30%,#000)}
+.twinbox .tm{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;font-size:26px;color:var(--ink);background:conic-gradient(from 200deg,var(--ic),var(--flm),var(--mm),var(--cs),var(--ic));flex:none;transition:transform .5s}
+.twinbox:hover .tm{transform:rotate(-12deg) scale(1.06)}
+.twinbox .tt{flex:1 1 320px}
+.twinbox b{display:block;font-family:var(--disp);font-size:clamp(19px,2.4vw,24px);line-height:1.2}
+.twinbox span.s{color:#ffffffb8;font-size:15px;display:block;margin-top:4px}
+.twinbox .btn{background:#fff;color:var(--ink)}
+</style>
+<section class="twin">
+  <div class="wrap">
+    <a class="twinbox" href="https://leadershipdecoded.point3company.com/" target="_blank" rel="noopener">
+      <span class="tm"><i data-lucide="compass"></i></span>
+      <span class="tt"><b>Leading a team, a function or an enterprise?</b><span class="s">Leadership Decoded has challenge cards for individual contributors, first-line managers, middle managers and C-suite leaders.</span></span>
+      <span class="btn">Try Leadership Decoded <i data-lucide="arrow-up-right"></i></span>
+    </a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<style>
+footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer a{font-weight:700;color:var(--ink)}
+.beta{display:inline-block;margin-left:8px;font:700 12px/1 "Manrope";color:var(--ink);background:linear-gradient(90deg,var(--ic),var(--pink));padding:5px 10px;border-radius:99px;vertical-align:1px}
+</style>
+<footer>
+  <div class="wrap">
+    <span><b style="color:var(--ink);font-family:var(--disp)">Practitioner Decoded</b> · a field guide by <a href="https://www.point3company.com" target="_blank" rel="noopener">Point3</a> <span class="beta">Beta version</span></span>
+    <span>Practices are starting points. Use judgement about your mandate, people and constraints.</span>
+  </div>
+</footer>
+
+<!-- ============ CARD OVERLAY ============ -->
+<style>
+.ov{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:#1D1A3366;backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
+.ov.show{opacity:1;pointer-events:auto}
+.flip{width:min(560px,100%);height:min(600px,calc(100vh - 32px));perspective:1600px;transform:scale(.85) translateY(20px);transition:transform .45s cubic-bezier(.2,.9,.2,1.2)}
+.ov.show .flip{transform:none}
+.fin{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.3,.4,1)}
+.flip.back .fin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:28px;background:var(--card);box-shadow:0 40px 80px -30px #1D1A3399;overflow:hidden;display:flex;flex-direction:column}
+.face.f{background:var(--lc);padding:34px;justify-content:center;isolation:isolate}
+.face.f::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#1D1A3330 1.4px,transparent 1.7px);background-size:16px 16px;-webkit-mask-image:linear-gradient(200deg,#000,transparent 70%);mask-image:linear-gradient(200deg,#000,transparent 70%)}
+.face.f .ci{width:76px;height:76px;border-radius:22px;background:#fff;display:grid;place-items:center;font-size:36px}
+.face.f h2{font-size:clamp(28px,5vw,40px);margin-top:26px}
+.face.f p{font-size:18px;margin:12px 0 0}
+.face.f .tagl{font-family:var(--mono);font-weight:700;font-size:14px;margin-top:24px;opacity:.75}
+.face.b{transform:rotateY(180deg)}
+.bh{display:flex;align-items:center;gap:10px;padding:16px 18px;background:var(--lc)}
+.bh .t{font-family:var(--disp);font-weight:700;font-size:16px;line-height:1.2;flex:1}
+.ib{width:44px;height:44px;border-radius:12px;border:0;background:#ffffffc0;display:grid;place-items:center;font-size:19px;flex:none}
+.ib:hover{background:#fff}
+.bb{padding:22px 24px;overflow-y:auto;flex:1;display:grid;gap:14px;align-content:start}
+.mv{border-radius:18px;padding:16px 18px;border:1.5px solid var(--line)}
+.mv .lab{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13.5px}
+.mv .lab i{font-size:17px}
+.mv p{margin:6px 0 0;font-size:15.5px}
+.mv p strong{font-family:var(--disp)}
+.mv.tool{background:#F5F2FF;border-color:transparent}
+.mv.pro{background:var(--ink);color:#fff;border-color:transparent}
+.bf{display:flex;gap:8px;align-items:center;padding:14px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.bf .sp{flex:1}
+.bf .deep{font-weight:700;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.navb{border:1.5px solid var(--line);background:#fff}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="cardTitle">
+  <div class="flip" id="flip">
+    <div class="fin">
+      <div class="face f" id="ff"></div>
+      <div class="face b" id="fb"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SHARE SHEET ============ -->
+<style>
+.sh{position:fixed;inset:0;z-index:70;display:grid;place-items:end center;background:#1D1A3355;opacity:0;pointer-events:none;transition:opacity .25s;padding:16px}
+.sh.show{opacity:1;pointer-events:auto}
+.sheet{width:min(480px,100%);background:#fff;border-radius:26px;padding:24px;transform:translateY(30px);transition:transform .35s cubic-bezier(.2,.9,.2,1.2);margin-bottom:max(16px,8vh)}
+.sh.show .sheet{transform:none}
+.sheet .hd{display:flex;align-items:center;gap:10px}
+.sheet h3{font-size:20px;flex:1}
+.sheet .what{color:var(--soft);font-size:14.5px;margin:6px 0 16px}
+.linkrow{display:flex;gap:8px;background:#F5F2FF;border-radius:14px;padding:6px 6px 6px 14px;align-items:center}
+.linkrow input{flex:1;border:0;background:transparent;font:14px var(--mono);color:var(--ink);min-height:40px;outline:0}
+.chans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.chan{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;font-size:13px;font-weight:600;padding:12px 4px;border-radius:16px;border:1.5px solid var(--line);min-height:44px}
+.chan:hover{border-color:var(--ink)}
+.chan .cic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff}
+.chan svg{width:20px;height:20px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:99px;font-weight:700;font-size:14px;z-index:80;opacity:0;transition:.3s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+<div class="sh" id="sh" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+  <div class="sheet">
+    <div class="hd"><h3 id="shTitle">Share</h3><button class="ib navb" id="shClose" aria-label="Close share"><i data-lucide="x"></i></button></div>
+    <p class="what" id="shWhat"></p>
+    <div class="linkrow"><input id="shLink" readonly aria-label="Link to share"><button class="btn sm" id="shCopy"><i data-lucide="copy"></i>Copy link</button></div>
+    <div class="chans">
+      <a class="chan" id="shFb" target="_blank" rel="noopener"><span class="cic" style="background:#1877F2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg></span>Facebook</a>
+      <a class="chan" id="shLi" target="_blank" rel="noopener"><span class="cic" style="background:#0A66C2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V21h-4z"/></svg></span>LinkedIn</a>
+      <a class="chan" id="shWa" target="_blank" rel="noopener"><span class="cic" style="background:#25D366"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></span>WhatsApp</a>
+      <a class="chan" id="shEm"><span class="cic" style="background:var(--ink)"><i data-lucide="mail"></i></span>Email</a>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.454.0/dist/umd/lucide.min.js"></script>
+<script>
+{
+/* ---------- Config ---------- */
+const SITE = 'https://practitionerdecoded.point3company.com/';
+const CONTACT = 'https://www.point3company.com/#contact';
+
+/* ---------- Content ---------- */
+const LEVELS = [
+ {id:'facilitators', short:"Facilitators", code:'', icon:'presentation', c:'--ic', c2:'--ic2',
+  blurb:"Collective decisions and group process.",
+  tagline:"Design the conditions for better collective decisions.",
+  what:"Collective decisions and group process: from sponsor contracting and hidden information to stalled debates and outputs that vanish after the session.",
+  noun:'challenges', labels:['Tool','Starter move','Pro move'],
+  items:[
+   {"t": "When the sponsor asks for alignment but the decision is already made", "i": "signature", "tn": "Decision contract", "td": "Establish the real decision, who owns it, what is fixed, and what participants can still influence.", "b": "Ask the sponsor to complete two sentences before designing the session. “This group can decide…” and “This group can only advise on…” Publish the boundaries at the start.", "p": "Surface any mismatch between the sponsor’s preferred outcome and participants’ actual authority in a private conversation. Negotiate a genuine decision or explicitly reframe the session as consultation. Capture dissent and the sponsor’s response in the output so participants see how their input shaped the final choice."},
+   {"t": "When hierarchy suppresses inconvenient information", "i": "eye-off", "tn": "Hidden-profile mapping and independent input", "td": "Identify information distributed across functions and the people uniquely positioned to know it.", "b": "Before discussion, invite everyone to write one observation that others are unlikely to know and one uncertainty that could alter the decision. Collect responses independently.", "p": "Map the information asymmetry before the workshop. Ask operational specialists, affected groups and control owners to contribute facts before any executive states a preference. Separate fact-finding from advocacy, then have participants update their initial recommendations in light of the newly pooled evidence."},
+   {"t": "When vocal participation disguises weak collective thinking", "i": "megaphone", "tn": "Structured divergence using nominal group technique", "td": "Generate independently, pool ideas, clarify, then rank according to shared criteria.", "b": "Replace free-form brainstorming with individual writing and a round-robin. Ask participants to refrain from evaluating ideas until the list is complete.", "p": "Divide the group by distinct lines of inquiry, such as user need, operational feasibility and unintended effects. Recombine the inquiry groups to construct options that resolve competing constraints. Require a rationale and evidence for rankings, and keep minority options that challenge key assumptions."},
+   {"t": "When disagreement turns personal or political", "i": "swords", "tn": "Interest and constraint mapping", "td": "Distinguish positions, underlying needs, decision rights and risks borne by different parties.", "b": "Ask each party to name their desired outcome, the concern behind their position and one constraint they cannot ignore. Write these up neutrally.", "p": "Disaggregate the dispute into factual uncertainty, conflicting values and distribution of costs. Resolve factual questions through evidence, negotiate allocation trade-offs separately and route genuine authority conflicts to the decision owner. Test each proposed settlement against a real future incident."},
+   {"t": "When silence is mistaken for consent", "i": "volume-x", "tn": "Consent gradient and dissent log", "td": "Distinguish enthusiasm, willingness to support, unresolved concerns and inability to commit.", "b": "Privately poll the group on their willingness to implement the proposed choice and ask for one condition that would improve confidence.", "p": "Compare the private poll with public expressions of support. Explore dissent without asking people to defend their status in front of the group. Record the strongest objection and have the decision owner specify a mitigation or explain the accepted risk. Obtain explicit commitments from the people whose resources or cooperation are essential."},
+   {"t": "When the group jumps to solutions before agreeing the problem", "i": "crosshair", "tn": "Problem framing using causal hypotheses", "td": "Identify the affected population, observable gap, boundary and plausible mechanisms.", "b": "Ask participants to describe a recent instance of the problem and what should have happened instead. Agree on a concrete problem statement before proposing ideas.", "p": "Invite different functions to build competing causal explanations from the same case evidence. Identify observations that would distinguish the explanations, then allocate a short diagnostic test before investing in solutions. Keep proposed interventions conditional on the results."},
+   {"t": "When a creative workshop produces attractive but infeasible ideas", "i": "lightbulb", "tn": "Assumption map and test portfolio", "td": "Identify desirability, feasibility and viability assumptions and rank them by uncertainty and consequence.", "b": "Ask each group to identify the one assumption that would make their preferred idea fail and propose a cheap test.", "p": "Protect novel but plausible options from premature feasibility scoring. Pair operational experts with idea owners to find alternative implementations, then fund a bounded test of the riskiest assumption. Define the evidence that warrants scaling, redesign or abandonment before enthusiasm hardens into a commitment."},
+   {"t": "When groups debate endlessly without making a decision", "i": "repeat", "tn": "Decision criteria and stopping rule", "td": "Agree sufficient evidence, authority, deadline and consequences of delay.", "b": "Get the group to agree three criteria for the decision. Timebox the discussion and ask the decision owner to state the next decision point.", "p": "Separate reversible decisions from irreversible commitments. For reversible choices, agree a safe trial with predefined stop triggers. For high-consequence choices, specify the unresolved information that merits extra time and its expected decision value. End the session with a clear choice or a funded evidence-gathering plan."},
+   {"t": "When energy drops because the session design is wrong", "i": "battery-low", "tn": "Facilitation process observation", "td": "Track who speaks, what type of reasoning occurs and whether contributions change the output.", "b": "At a natural break, ask privately what is preventing progress and whether the group needs clarification, evidence, a pause or a decision.", "p": "Use a co-facilitator to track conversational moves against the desired output. If participants repeat positions, switch to evidence comparison and criteria. If they lack authority, stop trying to build agreement and bring in the decision owner. Contract the revised process openly and check whether it restores progress."},
+   {"t": "When excellent workshop outputs disappear after the session", "i": "clipboard-check", "tn": "Implementation commitment and after-action review", "td": "Translate choices into decisions, dependencies, owners and review triggers.", "b": "End each agenda item with the exact decision, owner, due date and what will be checked at the next review.", "p": "Design the final hour around the first real implementation event. Have owners rehearse how the decision changes a live workflow, secure commitments from dependency owners and schedule a short review against baseline evidence. Reopen the choice if the agreed trigger occurs, and escalate unmet dependencies to the sponsor."}
+  ]},
+ {id:'leadership-od', short:"Leadership & OD practitioners", code:'', icon:'sprout', c:'--flm', c2:'--flm2',
+  blurb:"Capability and organisational effectiveness.",
+  tagline:"Connect leadership capability to the operating conditions that shape performance.",
+  what:"Capability and organisational effectiveness: from training requests for system problems to programmes that work in one unit but fail at scale.",
+  noun:'challenges', labels:['Tool','Starter move','Pro move'],
+  items:[
+   {"t": "When sponsors prescribe training for a system problem", "i": "wrench", "tn": "COM-B and performance-gap diagnosis", "td": "Identify the behaviour, desired standard and barriers in capability, opportunity and motivation.", "b": "Obtain three examples of the performance gap and ask what conditions made the desired behaviour difficult at the time.", "p": "Compare high and low performers facing similar work conditions. Test whether access, authority, incentive or workflow changes improve the behaviour before commissioning training. Build a mixed intervention only where the evidence shows skill and system barriers coexist."},
+   {"t": "When a competency framework becomes an abstract laundry list", "i": "list-checks", "tn": "Critical incident analysis and decision mapping", "td": "Define capabilities through consequential choices and observable behaviours at each leadership level.", "b": "Interview managers about a recent difficult decision and identify what effective judgement looked like in that context.", "p": "Sample successful and unsuccessful decisions across levels and functions. Derive a small set of differentiating behaviours, design contrasting realistic scenarios, then test whether independent raters can distinguish levels of mastery. Remove competencies that lack a distinct observable contribution."},
+   {"t": "When leaders enjoy a programme but behaviour does not transfer", "i": "arrow-right-left", "tn": "Training transfer audit and deliberate practice", "td": "Identify the real work behaviour, practice opportunities, feedback and organisational reinforcement.", "b": "Ask each participant to schedule one live opportunity to apply the capability and invite their manager to review the outcome.", "p": "Contract with line managers before training to change work allocation, decision rights or routines that enable practice. Replace generic action plans with observed repetitions on real decisions. Compare transfer in teams with and without the enabling conditions and adjust the intervention accordingly."},
+   {"t": "When senior leaders demand a single programme for everyone", "i": "layers", "tn": "Role-based capability architecture", "td": "Map the decisions, interdependencies and complexity each role must handle.", "b": "Identify the three recurring decisions that matter for each audience and adapt the practice cases accordingly.", "p": "Build a common capability language with different assessment scenarios and progressively harder decision environments. Use shared cases across levels to expose coordination failures, and reserve cohort-specific practice for the authority and trade-offs unique to each role."},
+   {"t": "When culture surveys describe symptoms but fail to explain behaviour", "i": "thermometer", "tn": "Cultural web and reinforcement mapping", "td": "Trace rituals, stories, measures, power, structures and the consequences of behaviour.", "b": "Pick one survey pattern and observe the meetings or work routines where it appears. Ask what happens when someone behaves differently.", "p": "Map a counterexample where the desired culture is already present. Compare how the two environments reward, constrain and select behaviour. Change one recurring operating mechanism, such as escalation approvals or performance reviews, and measure actual behaviour before rewriting corporate values."},
+   {"t": "When leadership development competes for scarce budget", "i": "piggy-bank", "tn": "Theory of change and contribution analysis", "td": "Connect an intervention to changed behaviour, work outputs and business outcomes.", "b": "Write a plausible causal chain for one programme and agree a baseline indicator and a comparison point with the business owner.", "p": "Use a phased rollout or matched comparison where feasible, define the smallest meaningful change and register the key alternative explanations. Bring business owners the estimated improvement, uncertainty and cost of scaling. Stop or redesign interventions where evidence shows the chain breaks."},
+   {"t": "When managers want coaching but the organisation rewards dependency", "i": "anchor", "tn": "Decision-rights and coaching analysis", "td": "Identify choices escalated unnecessarily and the cues or consequences sustaining escalation.", "b": "Ask a manager to identify one repeated upward escalation and coach the subordinate through a live example.", "p": "Trace several escalated decisions to discover whether the issue is judgement, unclear authority or inconsistent senior overrides. Pair coaching with a bounded decision-rights change. Audit escalations and outcomes over time to determine whether autonomy grows without quality deterioration."},
+   {"t": "When OD work stalls between executive intent and organisational design", "i": "building-2", "tn": "Operating model and team interdependence map", "td": "Connect enterprise outcomes to required work, decision rights, handoffs and team structures.", "b": "Trace one recurring customer or employee journey across functions to identify ambiguous ownership and friction.", "p": "Design team boundaries around the interdependencies required to deliver value. Simulate real cases in the proposed structure, including exceptions and scarce shared resources. Pilot before shifting reporting lines, and test whether changes improve end-to-end outcomes without transferring the problem elsewhere."},
+   {"t": "When a 360 feedback process encourages defensiveness or theatre", "i": "message-circle-warning", "tn": "Behavioural anchors and multi-source feedback interpretation", "td": "Identify patterns in context, opportunity to observe and specific behaviours.", "b": "Ask the recipient to select one recurring behaviour supported by examples, then agree a question they will ask colleagues about it.", "p": "Compare feedback by relationship and opportunity to observe while protecting anonymity. Use a facilitated conversation to test competing explanations, then collect independent observations from a real meeting or decision over several weeks. Use observed changes in behaviour alongside survey scores as evidence of development."},
+   {"t": "When an intervention succeeds in one unit but fails at scale", "i": "expand", "tn": "Core components and adaptation log", "td": "Distinguish the mechanism producing results from delivery features that can vary.", "b": "Document what the pilot changed, which conditions helped and what can reasonably be adapted for the next unit.", "p": "Select scale sites with contrasting constraints, such as workload, manager support or authority. Test whether local adaptations preserve the causal mechanism using common outcome and guardrail measures. Set explicit criteria for scaling, tailoring and stopping and hand ownership to line leaders."}
+  ]},
+ {id:'talent-management', short:"Talent management practitioners", code:'', icon:'gem', c:'--mm', c2:'--mm2',
+  blurb:"High potentials and future-role readiness.",
+  tagline:"Identify potential for future work and create fair opportunities to demonstrate it.",
+  what:"High potentials and future-role readiness: from nine-box false precision to potential ratings that are never tested against outcomes.",
+  noun:'challenges', labels:['Tool','Starter move','Pro move'],
+  items:[
+   {"t": "When strong performance is treated as proof of high potential", "i": "trending-up", "tn": "Future-role success profile", "td": "Distinguish current performance, readiness for a named role and capacity to learn under increased complexity.", "b": "Define the demands of one target role and compare candidates’ actual behaviour against those demands.", "p": "Create a role-relevant simulation featuring competing priorities, unfamiliar information and an ambiguous mandate. Assess initial judgement and response to standardised feedback separately. Combine evidence with actual work performance, and document uncertainty and keep high-potential status open to reassessment."},
+   {"t": "When high-potential nominations reflect visibility and sponsorship", "i": "eye", "tn": "Structured evidence review and opportunity audit", "td": "Compare observed behaviours alongside access to stretch assignments and exposure.", "b": "Require each nomination to include a specific behavioural example and invite nominations from multiple managers.", "p": "Examine who had the opportunity to display the required behaviour in the first place. Create equivalent work samples for underexposed employees, collect independent ratings before calibration and review nomination and progression rates by relevant groups where sample sizes permit. Investigate disparities and remedy access or criteria problems."},
+   {"t": "When the nine-box grid creates false precision", "i": "grid-3x3", "tn": "Evidence matrix and confidence rating", "td": "Separate performance, future-role evidence, readiness and remaining unknowns.", "b": "Ask panel members to cite examples for each axis before placing a candidate on the grid.", "p": "Replace forced ranking with role-specific evidence thresholds and confidence bands. Investigate disagreements by comparing observations and opportunity to demonstrate capability. Keep borderline candidates in a targeted assessment pool and specify the evidence that would justify changing their placement."},
+   {"t": "When assessment centres reward polish more than judgement", "i": "mic", "tn": "Structured work sample and anchored scoring", "td": "Use a realistic task with explicitly defined behaviours and consistent scoring.", "b": "Design one job-relevant scenario, predefine scoring anchors and have two assessors rate independently.", "p": "Include conflicting evidence, a surprise constraint and feedback that invites revision, with identical conditions for candidates and appropriate accommodations. Score judgement, adaptation and consequences using predefined anchors. Monitor assessor agreement and validate against later role performance before increasing the selection weight."},
+   {"t": "When interview panels rely on chemistry or unstructured probing", "i": "users", "tn": "Structured behavioural and situational interview", "td": "Use consistent prompts, probing rules and behaviourally anchored scoring.", "b": "Agree the questions and scoring anchors before interviews. Require interviewers to record evidence before discussing impressions.", "p": "Build probes to distinguish personal contribution from team achievement, using role-relevant critical incidents. Have assessors score independently before discussion and prevent seniority from overriding evidence. Check whether specific interview components predict future performance and remove redundant or biased items."},
+   {"t": "When development plans confuse exposure with development", "i": "mountain", "tn": "Point3 3Ps and stretch assignment design", "td": "Combine Perform, Prepare and Passion with specific skill practice, feedback and support.", "b": "Replace one course in a high-potential development plan with a live assignment that builds a future-role capability.", "p": "Design a sequence of progressively harder assignments across increasing scope and ambiguity. Use a sponsor to secure access and a coach to observe decisions. Build learning loops after each assignment, calibrate the next challenge against demonstrated progress and manage workload so stretch remains developmental."},
+   {"t": "When high potentials are trapped by managers who cannot afford to release them", "i": "lock", "tn": "Talent marketplace and succession coverage", "td": "Identify deployment needs, mobility barriers and replacement risk.", "b": "Identify one promising candidate who has been blocked from a developmental move and agree a feasible transition date.", "p": "Make talent development and internal mobility an enterprise responsibility by pairing rotations with funded backfill or succession arrangements. Track repeat blocking patterns and assess managers on talent development evidence alongside delivery. Have the enterprise talent forum adjudicate material trade-offs."},
+   {"t": "When high-potential programmes become exclusive status clubs", "i": "crown", "tn": "Transparent eligibility and developmental pathways", "td": "Define purpose, evidence requirements, access routes and periodic re-entry.", "b": "Communicate how candidates are selected, how to provide evidence and when eligibility will be reviewed.", "p": "Separate scarce succession investments from broadly available development resources. Use time-bounded cohort membership, transparent reassessment and equivalent routes to demonstrate readiness. Monitor retention, progression and opportunity access for admitted and non-admitted staff to detect unintended effects."},
+   {"t": "When flight risk drives rushed promotion", "i": "door-open", "tn": "Readiness and retention conversation", "td": "Distinguish career aspiration, mobility preferences, relationship conditions and next-role capability.", "b": "Discuss what the individual values and what evidence would demonstrate readiness for the desired role.", "p": "Offer bounded acting assignments, internal mobility or meaningful scope expansion tied to development evidence. Define support and stop criteria before changing role level, and distinguish genuine retention drivers from pressure created by external offers. Build succession coverage if departure remains likely."},
+   {"t": "When potential ratings are never tested against future outcomes", "i": "chart-line", "tn": "Longitudinal validation and calibration", "td": "Track initial predictions, development exposure, appointments and outcomes over time.", "b": "Review nominees from previous cycles and compare recorded readiness assessments with subsequent role performance and transitions.", "p": "Before selection, specify the future criteria, assessment time and decision thresholds. Track access to opportunities and differences in assignment difficulty, including candidates who were initially overlooked. Analyse where scores add value beyond current performance, investigate false positives and negatives, then recalibrate the process."}
+  ]},
+ {id:'change-leaders', short:"Change leaders", code:'', icon:'route', c:'--cs', c2:'--cs2',
+  blurb:"Behavioural adoption and transformation.",
+  tagline:"Make new behaviours viable in the real operating system.",
+  what:"Behavioural adoption and transformation: from slogans that are not behaviours to change that depends on one charismatic sponsor.",
+  noun:'challenges', labels:['Tool','Starter move','Pro move'],
+  items:[
+   {"t": "When transformation goals are slogans rather than behaviours", "i": "quote", "tn": "Behavioural specification and COM-B", "td": "Define who must do what, when, where, and under which conditions.", "b": "Take one strategic change objective and describe the precise repeated action required of a named group at a specific decision point.", "p": "Trace the current workflow and observe failures at that point. Identify whether capability, opportunity or motivation is the binding constraint. Change the smallest condition likely to remove it, then measure actual behaviour per eligible opportunity alongside stated adoption."},
+   {"t": "When employee resistance is treated as a mindset problem", "i": "shield-alert", "tn": "Force-field analysis and barrier mapping", "td": "Examine expected losses, credible risks, incentives and workflow constraints.", "b": "Ask employees to describe a recent instance where the new process was difficult and collect specific examples of the obstacle.", "p": "Distinguish resistance rooted in legitimate risk, loss of autonomy or conflicting targets from skill or belief barriers. Give affected roles a route to test alternatives under the same outcome and risk constraints. Preserve useful local adaptations and escalate structural contradictions to the sponsor."},
+   {"t": "When leadership alignment is superficial", "i": "handshake", "tn": "Sponsor decision contract and trade-off review", "td": "Identify strategic commitments, who bears the cost and which decisions need consistent sponsorship.", "b": "Ask each sponsor independently what will be prioritised, paused and protected during the transformation.", "p": "Compare their private answers and run a live resource allocation or escalation dilemma through the group. Resolve disagreements about sacrifices, authorities and metrics before broadcasting a unified message. Make sponsor behaviour observable through specific funding, approvals and follow-through."},
+   {"t": "When change overload produces exhaustion and superficial compliance", "i": "gauge", "tn": "Change portfolio and absorption-capacity map", "td": "Examine simultaneous demands on the same roles, resources and routines.", "b": "Map the changes affecting one frontline group and list the key learning and delivery demands by week.", "p": "Measure actual load at the bottleneck role, including dual-running, exceptions and support tickets. Put all initiatives through a single cross-portfolio prioritisation gate and defer or sequence those competing for the same capacity. Protect critical service and wellbeing measures during rollout."},
+   {"t": "When middle managers become reluctant messengers", "i": "megaphone-off", "tn": "Middle-manager decision and enablement map", "td": "Identify where managers translate, adapt, reinforce or challenge change.", "b": "Ask managers to flag one contradiction between the stated transformation and their current performance expectations.", "p": "Give managers bounded authority to adapt implementation while preserving common outcomes and safeguards. Build a recurring forum where they bring live cases, decisions and evidence of systemic friction. Ensure sponsors respond to escalations and adjust conflicting accountabilities so managers can lead credibly."},
+   {"t": "When a successful pilot cannot survive enterprise rollout", "i": "rocket", "tn": "Implementation mechanism and context comparison", "td": "Identify which pilot conditions made the change work and which are required elsewhere.", "b": "Document the pilot’s real support, resource and authority arrangements before replicating it.", "p": "Deliberately test in settings lacking the pilot’s favourable conditions. Compare adoption, quality and support burden across the sites, identify which mechanism is portable and redesign enabling conditions where necessary. Use scale gates with predefined outcome and risk thresholds."},
+   {"t": "When change communications reach everyone but change little", "i": "mail", "tn": "Point-of-decision choice architecture", "td": "Identify the moment behaviour is required and the prompts, friction and defaults shaping that choice.", "b": "Replace one reminder campaign with a timely cue and simpler access at the relevant work step.", "p": "Observe a sequence of real decisions and map where people revert to existing habits. Redesign the default workflow or approval route with affected teams and control owners. Test the new choice environment against the current one, including exceptions and unintended consequences."},
+   {"t": "When old incentives undermine the transformation", "i": "coins", "tn": "Incentive and operating model alignment", "td": "Map measures, approval rights, funding and recognition against the new behaviour.", "b": "Identify one KPI or policy that rewards the legacy process and agree a temporary guardrail or measure adjustment.", "p": "Run a scenario where an employee follows the new behaviour but misses an old target. Have the accountable executives decide in advance which outcome takes precedence, revise competing measures and decision rights, and verify through sampled cases that the old penalty has actually disappeared."},
+   {"t": "When adoption dashboards hide superficial or harmful use", "i": "chart-column", "tn": "Implementation outcome and balancing measures", "td": "Distinguish reach, repeated use, quality, task outcomes and adverse effects.", "b": "Pair a usage metric with one quality or outcome measure, using a denominator of eligible work cases.", "p": "Audit sampled cases to distinguish nominal activity from meaningful behaviour. Compare cohorts and contexts with different enablement levels and track displaced work, errors and workarounds. Predefine the threshold at which the rollout pauses, changes or scales, and give control owners authority to enforce it."},
+   {"t": "When transformation depends on a charismatic sponsor", "i": "landmark", "tn": "Institutionalisation and reinforcement loops", "td": "Embed the desired behaviours in decision routines, onboarding, ownership and performance reviews.", "b": "Identify one change activity that would stop if the sponsor left and transfer responsibility to a permanent operating owner.", "p": "Run a sponsor-absence simulation across several work cycles. Test whether managers can maintain the behaviour, resolve exceptions and learn from failures using the ordinary operating cadence. Retire temporary governance only when evidence shows that local owners, resources and feedback loops sustain the practice."}
+  ]}
+];
+const LENSES=[
+ ['Strategic','--ic','What outcome matters most, and what are we willing to give up for it?'],
+ ['Analytical','--flm','What does the evidence show, how reliable is it, and what would change our minds?'],
+ ['Systems','--mm','Where will this choice create delays, incentives or unintended effects?'],
+ ['Creative','--pink','What viable option have we missed? What could we test on a small scale?'],
+ ['Collective','--cs','Whose knowledge, authority or cooperation is essential? Who is affected and has yet to be heard?']
+];
+
+/* ---------- Helpers ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icons=()=>{try{lucide.createIcons()}catch(e){}};
+const hoverable=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let seen={};try{seen=JSON.parse(localStorage.getItem('pd-seen')||'{}')}catch(e){}
+const saveSeen=()=>{try{localStorage.setItem('pd-seen',JSON.stringify(seen))}catch(e){}};
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2000)};
+
+/* scramble / decode text effect */
+const GL='01<>/{}[]#*%$&?';
+function scramble(el,text,dur=900){
+  if(reduce){el.textContent=text;return}
+  const start=performance.now();
+  (function f(now){
+    const k=Math.min(1,(now-start)/dur);
+    el.textContent=[...text].map((ch,i)=>ch===' '||i/text.length<k?ch:GL[Math.random()*GL.length|0]).join('');
+    if(k<1)requestAnimationFrame(f);
+  })(start);
+}
+function decodeBox(){
+  const c=$('code');
+  const a=document.createElement('span'),b=document.createElement('b');
+  c.replaceChildren(a,document.createTextNode(' '),b);
+  scramble(a,'PRACTITIONER',800);scramble(b,'DECODED',1100);
+}
+
+/* 3D tilt */
+function tilt(el,max=12){
+  if(!hoverable||reduce)return;
+  el.addEventListener('pointermove',e=>{
+    const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    el.style.transform=`perspective(900px) rotateX(${(.5-y)*max}deg) rotateY(${(x-.5)*max}deg) translateY(-6px) scale(1.02)`;
+    el.style.setProperty('--gx',x*100+'%');el.style.setProperty('--gy',y*100+'%');
+  });
+  el.addEventListener('pointerleave',()=>{el.style.transform=''});
+}
+
+/* ---------- Home ---------- */
+$('levelCards').innerHTML=LEVELS.map(l=>`
+  <a class="lv" href="#${l.id}" style="background:var(${l.c})" tabindex="-1">
+    <span class="glare"></span>
+    <span class="ico"><i data-lucide="${l.icon}"></i></span>
+    <h3>${esc(l.short)}</h3>
+    <p>${esc(l.blurb)}</p>
+    <span class="go">${l.items.length} ${l.noun} <i data-lucide="arrow-right"></i></span>
+  </a>`).join('');
+document.querySelectorAll('.lv').forEach(el=>tilt(el,16));
+$('dd').innerHTML=`<a href="#" data-id="" role="menuitem"><span class="di" style="background:var(--line)"><i data-lucide="house"></i></span><span><b>Home</b><span>Start with the decoder box</span></span></a><hr>`+
+ LEVELS.map(l=>`<a href="#${l.id}" data-id="${l.id}" role="menuitem"><span class="di" style="background:var(${l.c})"><i data-lucide="${l.icon}"></i></span><span><b>${esc(l.short)}</b><span>${l.items.length} ${l.noun}</span></span></a>`).join('');
+const menu=$('menu'),menuBtn=$('menuBtn');
+const setMenu=o=>{menu.classList.toggle('open',o);menuBtn.setAttribute('aria-expanded',o)};
+menuBtn.onclick=e=>{e.stopPropagation();setMenu(!menu.classList.contains('open'))};
+$('dd').addEventListener('click',()=>setMenu(false));
+document.addEventListener('click',e=>{if(!menu.contains(e.target))setMenu(false)});
+const nav=$('nav');
+const onScroll=()=>nav.classList.toggle('scrolled',scrollY>12);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const stage=$('stage'),box=$('box');
+$('hintText').textContent=hoverable?'Hover to decode':'Tap to decode';
+function openStage(){
+  if(stage.classList.contains('open'))return;
+  stage.classList.add('open');box.setAttribute('aria-expanded','true');
+  document.querySelectorAll('.lv').forEach(a=>a.tabIndex=0);
+  decodeBox();
+}
+stage.addEventListener('mouseenter',openStage);
+box.addEventListener('click',()=>{openStage();document.querySelector('.lv')?.focus({preventScroll:true})});
+function closeStage(){
+  if(!stage.classList.contains('open'))return;
+  stage.classList.remove('open');box.setAttribute('aria-expanded','false');
+  document.querySelectorAll('.lv').forEach(a=>{a.tabIndex=-1;a.style.transform=''});
+}
+/* fold the cards back into the box once the reader scrolls past them */
+const stageObs=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&e.boundingClientRect.top<0)closeStage()}));
+stageObs.observe(stage);
+
+/* idle scramble on the box until opened */
+setInterval(()=>{if(!stage.classList.contains('open')&&!reduce&&$('home').style.display!=='none'){decodeBox()}},4200);
+
+/* floating glyphs */
+(()=>{const g=$('glyphs');let h='';for(let i=0;i<28;i++){h+=`<span style="left:${Math.random()*100}%;top:${20+Math.random()*75}%;animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*10}s">${GL[i%GL.length]}</span>`}g.innerHTML=h})();
+
+/* lenses */
+$('lenses').innerHTML=LENSES.map((l,i)=>`<button class="lens" style="background:var(${l[1]})" aria-pressed="${i===0}" data-i="${i}">${l[0]}</button>`).join('');
+function showLens(i){
+  document.querySelectorAll('.lens').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
+  $('lensq').innerHTML=`<b>${LENSES[i][0]}</b><p>${esc(LENSES[i][2])}</p>`;
+}
+$('lenses').addEventListener('click',e=>{const b=e.target.closest('.lens');if(b)showLens(b.dataset.i)});
+showLens(0);
+
+/* ---------- Level page ---------- */
+let cur=null;
+function renderLevel(l){
+  cur=l;
+  document.documentElement.style.setProperty('--lc',`var(${l.c})`);
+  $('lhero').style.background=`var(${l.c})`;
+  $('lhero').innerHTML=`
+    <i class="bigico" data-lucide="${l.icon}"></i>
+    <div class="wrap">
+      <div>
+        <a class="crumb" href="#"><i data-lucide="arrow-left"></i>All practices</a>
+        <h1>${esc(l.short)}</h1>
+        <p class="tl">${esc(l.tagline)}</p>
+        <p class="what">${esc(l.what)}</p>
+      </div>
+    </div>`;
+  $('q').value='';
+  renderGrid();
+  $('greatBox').innerHTML=l.great?`<div class="great"><h2>What great looks like</h2><p>${esc(l.great)}</p></div>`:'';
+  icons();
+}
+function renderGrid(){
+  const l=cur,q=$('q').value.trim().toLowerCase();
+  const list=l.items.map((it,i)=>({it,i})).filter(({it})=>!q||Object.values(it).join(' ').toLowerCase().includes(q));
+  $('count').textContent=q?`${list.length} of ${l.items.length} ${l.noun}`:`${l.items.length} ${l.noun}`;
+  $('grid').innerHTML=list.length?list.map(({it,i},k)=>`
+    <button class="cc${seen[l.id+'-'+(i+1)]?' seen':''}" style="--lc:var(${l.c});--ld:var(${l.c2});--k:${k}" data-i="${i}" aria-label="Flip card: ${esc(it.t)}">
+      <span class="orb"></span><i class="wm" data-lucide="${it.i}"></i><span class="sheen"></span>
+      <span class="top"><span class="ci"><i data-lucide="${it.i}"></i></span><span class="n">${String(i+1).padStart(2,'0')}<small> / ${l.items.length}</small></span></span>
+      <h3>${esc(it.t)}</h3>
+      <p>${esc(it.tag||it.tn)}</p>
+      <span class="flipme"><span class="fl1"><i data-lucide="rotate-3d"></i>Flip to decode</span><span class="fl2"><i class="ok" data-lucide="circle-check"></i>Decoded · Flip again</span></span>
+    </button>`).join(''):`<p class="empty">No match. Try another word.</p>`;
+  document.querySelectorAll('.cc').forEach(el=>{tilt(el,10);const h=el.querySelector('h3'),t=h.textContent;el.addEventListener('pointerenter',()=>scramble(h,t,450))});
+  icons();
+}
+$('q').addEventListener('input',renderGrid);
+$('grid').addEventListener('click',e=>{const c=e.target.closest('.cc');if(c)location.hash=cur.id+'-'+(+c.dataset.i+1)});
+
+/* ---------- Card overlay ---------- */
+let openIdx=-1,lastFocus=null;
+function fillCard(l,i){
+  const it=l.items[i],L=l.labels;
+  $('ff').innerHTML=`
+    <span class="ci"><i data-lucide="${it.i}"></i></span>
+    <span class="tagl">${esc(l.short)} · ${i+1} of ${l.items.length}</span>
+    <h2>${esc(it.t)}</h2>
+    <p>${esc(it.tag||'')}</p>`;
+  const tool=it.tn?`<p><strong>${esc(it.tn)}.</strong> ${esc(it.td)}</p>`:`<p>${esc(it.d)}</p>`;
+  $('fb').innerHTML=`
+    <div class="bh">
+      <button class="ib" id="cBack" aria-label="Back to all ${l.noun}"><i data-lucide="arrow-left"></i></button>
+      <span class="t" id="cardTitle">${esc(it.t)}</span>
+      <button class="ib" id="cShare" aria-label="Share this card"><i data-lucide="share-2"></i></button>
+    </div>
+    <div class="bb">
+      <div class="mv tool"><span class="lab"><i data-lucide="${it.tn?'wrench':'scan-search'}"></i>${L[0]}</span>${tool}</div>
+      <div class="mv"><span class="lab"><i data-lucide="footprints"></i>${L[1]}</span><p>${esc(it.b)}</p></div>
+      <div class="mv pro"><span class="lab"><i data-lucide="zap"></i>${L[2]}</span><p>${esc(it.p)}</p></div>
+    </div>
+    <div class="bf">
+      <button class="ib navb" id="cPrev" aria-label="Previous card"><i data-lucide="chevron-left"></i></button>
+      <button class="ib navb" id="cNext" aria-label="Next card"><i data-lucide="chevron-right"></i></button>
+      <span class="sp"></span>
+      <a class="deep" href="${CONTACT}" target="_blank" rel="noopener">Build this with your team <i data-lucide="arrow-up-right"></i></a>
+    </div>`;
+  icons();
+  $('cBack').onclick=closeCard;
+  $('cShare').onclick=()=>openShare('card',l,i);
+  $('cPrev').onclick=()=>{location.hash=l.id+'-'+((i-1+l.items.length)%l.items.length+1)};
+  $('cNext').onclick=()=>{location.hash=l.id+'-'+((i+1)%l.items.length+1)};
+}
+function openCard(l,i){
+  const key=l.id+'-'+(i+1);
+  if(!seen[key]){seen[key]=1;saveSeen()}
+  const ov=$('ov'),fl=$('flip');
+  $('flip').style.setProperty('--lc',`var(${l.c})`);
+  if(ov.classList.contains('show')){
+    // switching cards: quick flip to front, swap, flip to back
+    fl.classList.remove('back');
+    setTimeout(()=>{fillCard(l,i);fl.classList.add('back');$('cBack')?.focus()},reduce?0:380);
+  }else{
+    lastFocus=document.activeElement;
+    fillCard(l,i);
+    fl.classList.remove('back');
+    ov.classList.add('show');document.body.style.overflow='hidden';
+    setTimeout(()=>{fl.classList.add('back');$('cBack')?.focus()},reduce?0:420);
+  }
+  openIdx=i;
+  const c=document.querySelector(`.cc[data-i="${i}"]`);if(c)c.classList.add('seen');
+  const n=l.items.filter((_,k)=>seen[l.id+'-'+(k+1)]).length;
+  if(n===l.items.length&&!seen[l.id+'-all']){seen[l.id+'-all']=1;saveSeen();setTimeout(()=>toast('Practice fully decoded. Ready for the deep dive?'),900)}
+}
+function hideOverlay(){
+  const ov=$('ov');if(!ov.classList.contains('show'))return;
+  $('flip').classList.remove('back');
+  setTimeout(()=>{ov.classList.remove('show');document.body.style.overflow=''},reduce?0:420);
+  openIdx=-1;
+}
+function closeCard(){
+  const i=openIdx;
+  if(cur)location.hash=cur.id;
+  setTimeout(()=>document.querySelector(`.cc[data-i="${i}"]`)?.focus({preventScroll:true}),500);
+}
+$('ov').addEventListener('click',e=>{if(e.target.id==='ov')closeCard()});
+
+/* ---------- Share ---------- */
+function shareData(kind,l,i){
+  if(kind==='card'){
+    const it=l.items[i];
+    return {url:SITE+'#'+l.id+'-'+(i+1),title:`${it.t} · Practitioner Decoded`,
+      text:`${it.t}. Starter move: ${it.b}`,what:`Share this card: “${it.t}”. The link opens the card already flipped.`};
+  }
+  if(kind==='level')return {url:SITE+'#'+l.id,title:`${l.short} · Practitioner Decoded`,text:`Challenges and moves for ${l.short.toLowerCase()}.`,what:`Share the ${l.short.toLowerCase()} page.`};
+  return {url:SITE,title:'Practitioner Decoded by Point3',text:'40 challenge cards for facilitators, L&OD, talent and change practitioners. Flip a card, try the move.',what:'Share Practitioner Decoded.'};
+}
+let lastShareFocus=null;
+function openShare(kind,l,i){
+  const d=shareData(kind,l,i),u=encodeURIComponent(d.url),t=encodeURIComponent(d.text);
+  $('shWhat').textContent=d.what;
+  $('shLink').value=d.url;
+  $('shFb').href='https://www.facebook.com/sharer/sharer.php?u='+u;
+  $('shLi').href='https://www.linkedin.com/sharing/share-offsite/?url='+u;
+  $('shWa').href='https://wa.me/?text='+encodeURIComponent(d.text+' '+d.url);
+  $('shEm').href=`mailto:?subject=${encodeURIComponent(d.title)}&body=${encodeURIComponent(d.text+'\n\n'+d.url)}`;
+  lastShareFocus=document.activeElement;
+  $('sh').classList.add('show');$('shCopy').focus();
+}
+const closeShare=()=>{$('sh').classList.remove('show');lastShareFocus?.focus?.()};
+$('shClose').onclick=closeShare;
+$('sh').addEventListener('click',e=>{if(e.target.id==='sh')closeShare()});
+$('shCopy').onclick=async()=>{
+  const v=$('shLink').value;
+  try{await navigator.clipboard.writeText(v);toast('Link copied')}
+  catch(e){$('shLink').select();try{document.execCommand('copy');toast('Link copied')}catch(_){toast('Select the link and copy it')}}
+};
+const pageShare=()=>{
+  const m=routeOf(location.hash.slice(1));
+  if(m.l&&m.i!=null)openShare('card',m.l,m.i);else if(m.l)openShare('level',m.l);else openShare('site');
+};
+$('shareTop').onclick=pageShare;
+$('shareCta').onclick=pageShare;
+
+/* ---------- Router (#level or #level-N) ---------- */
+function routeOf(h){
+  for(const l of LEVELS){
+    if(h===l.id)return {l};
+    const m=h.match(new RegExp('^'+l.id+'-(\\d+)$'));
+    if(m&&+m[1]>=1&&+m[1]<=l.items.length)return {l,i:+m[1]-1};
+  }
+  return {};
+}
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1)),m=routeOf(h);
+  document.querySelectorAll('.dd a').forEach(a=>a.classList.toggle('on',(m.l?m.l.id:'')===a.dataset.id));setMenu(false);
+  if(!m.l){
+    hideOverlay();
+    if($('home').style.display==='none'){$('level').style.display='none';$('home').style.display='';scrollTo(0,0)}
+    cur=null;return;
+  }
+  if(cur!==m.l||$('level').style.display==='none'){
+    $('home').style.display='none';$('level').style.display='block';
+    renderLevel(m.l);scrollTo(0,0);
+  }
+  if(m.i!=null)openCard(m.l,m.i);else hideOverlay();
+}
+addEventListener('hashchange',route);
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){setMenu(false);if($('sh').classList.contains('show'))closeShare();else if(openIdx>-1)closeCard()}
+  if(openIdx>-1&&!$('sh').classList.contains('show')){
+    if(e.key==='ArrowRight')$('cNext')?.click();
+    if(e.key==='ArrowLeft')$('cPrev')?.click();
+  }
+});
+addEventListener('claude:export',e=>e.detail?.setRows?.('#grid',LEVELS.flatMap(l=>l.items.map(it=>({Practice:l.short,Challenge:it.t,[l.labels[0]]:it.tn?it.tn+'. '+it.td:it.d,'Starter move':it.b,'Pro move':it.p})))));
+
+route();
+icons();
+}
+</script>
+</body>
+</html>
